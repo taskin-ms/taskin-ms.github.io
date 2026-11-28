@@ -28,9 +28,6 @@ menu:
     - name: Research
       url: /#research
       weight: 20
-    - name: Projects
-      url: /#projects
-      weight: 30
     - name: Technical Blog
       url: /#technical-blog
       weight: 35
