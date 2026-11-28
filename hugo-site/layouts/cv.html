@@ -18,6 +18,15 @@
       {{ $p.university }}
     </p>
 
+    {{ with .Params.pdf }}
+      {{ if fileExists (printf "static/%s" .) }}
+        <div class="cv-actions">
+          <a class="cv-button" href="{{ . | relURL }}" target="_blank" rel="noopener noreferrer">View CV (PDF)</a>
+          <a class="cv-download-link" href="{{ . | relURL }}" download>Download PDF</a>
+        </div>
+      {{ end }}
+    {{ end }}
+
     <ul class="cv-links">
       {{ with $p.email }}
         <li><span class="cv-link-label">Email</span><a href="mailto:{{ . }}">{{ . }}</a></li>
@@ -30,11 +39,6 @@
       {{ end }}
     </ul>
 
-    {{ with .Params.pdf }}
-      {{ if fileExists (printf "static/%s" .) }}
-        <a class="cv-download" href="{{ . | relURL }}" download>Download PDF</a>
-      {{ end }}
-    {{ end }}
   </aside>
 
   <article class="cv-content">
